@@ -237,7 +237,6 @@
 
     <div class="card" id="main-card">
         <div class="video-container">
-            <!-- Sostituisci "video.mp4" con il nome del file che caricherai nel repo -->
             <video id="main-video" controls>
                 <source src="video.mp4" type="video/mp4">
                 Il tuo browser non supporta il tag video.
@@ -281,7 +280,7 @@
         const COLOR_ROUND_EVERY = 5;
 
         // Secondo esatto in cui interrompere il video e far partire il loop
-        const TRIGGER_TIME_SECONDS = 5; // Modifica questo valore appena sai il punto esatto
+        const TRIGGER_TIME_SECONDS = 23.5;
 
         let captchaTriggered = false;
         let roundCounter = 0;
@@ -290,7 +289,7 @@
 
         // Monitora la riproduzione per bloccare il video al secondo stabilito
         video.addEventListener('timeupdate', () => {
-            if (!captchaTriggered && video.currentTime >= TRIGGER_TIME_SECONDS = 23.5) {
+            if (!captchaTriggered && video.currentTime >= TRIGGER_TIME_SECONDS) {
                 captchaTriggered = true;
                 video.pause();
                 openCaptchaModal();
@@ -459,3 +458,4 @@
 
 </body>
 </html>
+```[cite: 1]
