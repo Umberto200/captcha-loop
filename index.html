@@ -52,7 +52,7 @@
         .cinema-bar {
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: flex-start;
             gap: 16px;
             padding: 14px 20px;
             background-color: #1b1b1b;
@@ -83,11 +83,6 @@
         .control-btn:disabled {
             opacity: 0.5;
             cursor: not-allowed;
-        }
-
-        .status-text {
-            font-size: 13px;
-            color: #b5b5b5;
         }
 
         .modal-overlay {
@@ -315,7 +310,6 @@
         const video = document.getElementById('main-video');
         const playPauseBtn = document.getElementById('play-pause-btn');
         const muteBtn = document.getElementById('mute-btn');
-        const statusText = document.getElementById('status-text');
 
         // Se qualcuno entra in fullscreen via scorciatoie o API, esce subito
         document.addEventListener('fullscreenchange', () => {
@@ -373,7 +367,6 @@
             video.currentTime = TRIGGER_TIME_SECONDS;
             video.pause();
             playPauseBtn.disabled = true;
-            statusText.textContent = 'Riproduzione bloccata · Completa la verifica';
             openCaptchaModal();
         }
 
